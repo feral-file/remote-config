@@ -21,6 +21,9 @@
     },
     "secure_control": {
       "min_ffos_version": "3.0.0"
+    },
+    "interact": {
+      "lan_open_min_ffos_version": "3.2.5"
     }
   },
   "logging": {
