@@ -19,18 +19,15 @@ tell which revision is live.
 
 ## Deployment
 
-GitHub Actions deploys the **`configs/`** directory to **Cloudflare Pages** when you push to **`main`** or **`dev`**, or when you run the workflow manually. The Pages project keeps its name, so the host stays `ff-app-docs.pages.dev`.
-
-- **`main`** → Production environment (default for `workflow_dispatch` when not specified inline).
-- **`dev`** → Development environment.
+GitHub Actions deploys the **`configs/`** directory to **Cloudflare Pages** when you push to **`main`**. To deploy the same commit again, re-run its workflow run. The Pages project keeps its name, so the host stays `ff-app-docs.pages.dev`.
 
 ### Required repository configuration
 
-Configure these in the GitHub repo (Settings → Secrets and variables → Actions):
+The token is a secret of the `Production` environment (Settings → Environments), which accepts only `main`. Keep it out of the repository secrets. The variables are repository variables (Settings → Secrets and variables → Actions).
 
 | Name | Type | Description |
 |------|------|--------------|
-| `CLOUDFLARE_API_TOKEN` | Secret | Token with permission to deploy to Cloudflare Pages. |
+| `CLOUDFLARE_API_TOKEN` | `Production` environment secret | Token with permission to deploy to Cloudflare Pages. |
 | `CLOUDFLARE_ACCOUNT_ID` | Variable | Cloudflare account ID. |
 | `CLOUDFLARE_PROJECT_NAME` | Variable | Pages project name that serves the remote configs. |
 

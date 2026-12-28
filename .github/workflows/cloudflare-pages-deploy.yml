@@ -4,24 +4,12 @@ on:
   push:
     branches:
       - main
-      - dev
   pull_request:
     branches:
       - main
-      - dev
     paths:
       - 'configs/**'
       - '.github/workflows/cloudflare-pages-deploy.yml'
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Deployment Environment'
-        required: true
-        default: 'Production'
-        type: choice
-        options:
-        - Production
-        - Development
 
 jobs:
   validate:
@@ -61,7 +49,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     name: Deploy
-    environment: ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'Production' || 'Development') }}
+    # Holds the Cloudflare token and accepts only main (Settings -> Environments).
+    environment: Production
     steps:
       - name: Checkout configs folder
         uses: actions/checkout@v7
@@ -72,7 +61,7 @@ jobs:
 
       - name: Create version.json
         run: |
-          echo "{\"commit\": \"${{ github.sha }}\", \"environment\": \"${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'Production' || 'Development') }}\"}" > configs/version.json
+          echo "{\"commit\": \"${{ github.sha }}\", \"environment\": \"Production\"}" > configs/version.json
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
