@@ -10,7 +10,11 @@
     }
   },
   "daily": {
-    "playlist_url": "https://feed.feralfile.com/api/v1/playlists/7043bb2e-ad00-4a1e-81c2-2ce2398d3f12"
+    "playlist_url": "https://feed.feralfile.com/api/v1/playlists/7043bb2e-ad00-4a1e-81c2-2ce2398d3f12",
+    "enabled": true
+  },
+  "exhibition": {
+    "playlist_id": ""
   },
   "features": {
     "browser_pairing": {
