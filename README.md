@@ -12,7 +12,7 @@ Settings the Feral File app and every FF1 download while they run. Nothing here 
 | `configs/app/` | `versions.json`, `version_compatibility.json` (which app and FF OS versions work together), `apple_model_identifier.json` | The app's version and FF1-compatibility checks, from the first release that reads them here. App 1.8.33 and older read the copies on `feral-file/feral-file-docs`' `master` branch, and an edit goes to both. |
 | `agreements/` | The app's license agreement and privacy policy | App 1.8.33 and older. The text is edited in `feral-file/ff3` (`data/content/legal/app-eula.md`, `app-privacy-policy.md`); later releases show those pages, and a change is copied here while the older installs remain. |
 
-In `ff-app.json`, `daily.enabled` shows or hides the app's Daily tab, and `exhibition.playlist_id` is the art-catalog playlist id the Exhibition tab reads; empty means no Exhibition tab. App builds without that tab ignore both keys.
+In `ff-app.json`, `daily.enabled` shows or hides the app's Daily tab, and `exhibition.playlist_id` is the art-catalog playlist id the Exhibition tab reads; empty means no Exhibition tab. The app offers the tab only while that playlist has a work to show, and hides Daily while it does. App builds without that tab ignore both keys.
 
 Before each deploy, CI parses every JSON file under `configs/` and verifies every signed DP-1
 playlist with the pinned `@feralfile/cli` release. It then writes
